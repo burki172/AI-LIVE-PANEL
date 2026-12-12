@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b13">
-<title>AUTO INVEST AI96 | Canlı Durum Paneli</title>
+<title>AUTO INVEST AI96 | Güvenli Yönetim Paneli V3</title>
+<meta name="ai96-build" content="AUTH-V3-2026-12-12">
 <style>
 :root{--bg:#070b13;--pane:#101927;--pane2:#0d1522;--border:#253347;--ink:#edf4ff;--dim:#90a2bb;--pink:#f56b8d;--green:#5ce0b1;--yellow:#f9bf61;--blue:#56c9ed;--orange:#e6a46c;--purple:#ab9ef6}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(ellipse at 50% -12%,#1a2640 0,transparent 43%),#070b13}button,a,summary{touch-action:manipulation}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}button:disabled{opacity:.5}a{color:#93d9ff;text-decoration:none}a:hover{text-decoration:underline}
@@ -25,15 +26,63 @@
 .mapwrap .sat.ok{animation:ai96Glow 3.1s ease-in-out infinite}
 .mapwrap svg>circle:first-of-type{animation:ai96Halo 5.5s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.mapwrap .sat.ok,.mapwrap svg>circle:first-of-type{animation:none}}
+
+/* AI96_AUTH_V2: login gate hides the UI; actual privacy is enforced by server-side Supabase RLS. */
+body.ai96-locked .shell{display:none!important}
+#ai96-auth-gate{position:fixed;z-index:999;inset:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 0,#223353 0,transparent 52%),#070b13}
+body:not(.ai96-locked) #ai96-auth-gate{display:none!important}
+.ai96-login{width:min(100%,430px);padding:30px;border:1px solid #324860;border-radius:18px;background:linear-gradient(160deg,#111f33,#0a121e);box-shadow:0 20px 80px #0008}
+.ai96-login h1{font-size:23px;letter-spacing:-.025em;margin:12px 0 7px}.ai96-login p{color:#96a9c5;margin:0 0 18px}
+.ai96-login label{display:block;font-size:12px;color:#b8cbe0;margin:14px 0 6px;font-weight:650}
+.ai96-login input{width:100%;font-size:16px;background:#0c1725;color:#fff;border-radius:10px;border:1px solid #38516e;padding:13px}
+.ai96-login input:focus-visible{outline:2px solid #7ad4ff}.ai96-login button{width:100%;padding:13px;background:#d9698e;color:#fff;border:0;border-radius:9px;font-size:14px;font-weight:750;margin-top:18px}
+.ai96-login button:disabled{opacity:.45}.ai96-login details{border-top:1px solid #2a3a50;margin-top:20px;padding-top:12px;color:#9fb8d0}
+.ai96-login summary{cursor:pointer;font-size:12px}.ai96-login small{display:block;color:#91a6bd;font-size:11px;margin-top:9px}
+[hidden]{display:none!important}
+.ai96-login .error{min-height:20px;color:#ffb7c4;font-size:12px;margin-top:10px;overflow-wrap:anywhere}
+#ai96-logout{display:none}
+body:not(.ai96-locked) #ai96-logout{display:inline-flex}
+
+.ai96-login .ai96-quiet-action{margin-top:6px;padding:12px 3px;background:none!important;color:#a7dbff;text-align:left;font-size:12px;border:0;box-shadow:none}
+.ai96-login .ai96-quiet-action:hover{text-decoration:underline}
+.ai96-login button:not([type="submit"]):disabled{opacity:.55}
+.ai96-login [hidden]{display:none!important}
 </style>
 </head>
-<body>
+<body class="ai96-locked">
+
+<section id="ai96-auth-gate" aria-label="Yönetim paneli güvenli giriş">
+ <div class="ai96-login">
+  <div style="display:flex;align-items:center;gap:10px"><span class="logo">96</span><strong>AUTO INVEST AI 96</strong></div>
+  <h1>Yönetim Paneli Girişi</h1><p>Yalnızca yetkilendirilmiş hesaplar. Gerçek emir gönderimi kapalıdır.</p>
+  <form id="ai96-login-form" autocomplete="on">
+   <label for="ai96-email">E-posta</label><input id="ai96-email" type="email" autocomplete="username" required placeholder="ornek@eposta.com">
+   <label for="ai96-password">Şifre</label><input id="ai96-password" type="password" autocomplete="current-password" required placeholder="••••••••" minlength="8">
+   <button type="submit" id="ai96-signin">Güvenli Giriş</button>
+   <button type="button" id="ai96-forgot" class="ai96-quiet-action">Şifremi unuttum / ilk şifremi oluşturacağım</button>
+  </form>
+  <form id="ai96-password-form" hidden autocomplete="on">
+   <p>Davet bağlantın doğrulandı. Hesabın için yeni ve güçlü bir şifre belirle.</p>
+   <label for="ai96-newpass">Yeni şifre</label><input id="ai96-newpass" type="password" autocomplete="new-password" required minlength="12" placeholder="En az 12 karakter">
+   <label for="ai96-newpass2">Yeni şifre (tekrar)</label><input id="ai96-newpass2" type="password" autocomplete="new-password" required minlength="12" placeholder="Şifreni tekrar yaz">
+   <button id="ai96-set-password" type="submit">Şifremi Oluştur</button>
+  </form>
+  <div id="ai96-auth-message" class="error" role="status" aria-live="polite">Supabase bağlantısı henüz yapılandırılmadı.</div>
+  <details id="ai96-auth-settings"><summary>İlk kurulum: Supabase bağlantı bilgileri</summary>
+   <small>Buraya yalnızca Project URL ve public/publishable key girilir. Secret/service_role anahtarı ve şifre kodun içine yazılmaz.</small>
+   <label for="ai96-url">Project URL</label><input id="ai96-url" type="url" placeholder="https://xxxx.supabase.co" autocapitalize="off" spellcheck="false">
+   <label for="ai96-public-key">Publishable / anon key</label><input id="ai96-public-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sb_publishable_...">
+   <button type="button" id="ai96-save-config">Bağlantı Bilgilerini Kaydet</button>
+   <small>Bu ikisi herkese açık proje kimlikleridir. Güvenlik, kimlik doğrulama ve veritabanı satır izinleriyle sağlanır.</small>
+  </details>
+ </div>
+</section>
 <div class="shell">
  <header class="top">
    <div class="logo" aria-hidden="true">96</div>
    <div class="wordmark"><strong>AUTO INVEST <i>AI 96</i></strong><small>RESEARCH / PAPER EXECUTION</small></div>
    <div class="topspace"></div>
-   <div class="topright"><span class="chip" id="conn"><i class="dot"></i><span>Rapor bekleniyor</span></span><span class="chip"><i class="dot" style="background:#eab36f"></i>GERÇEK EMİR KAPALI</span><button id="reload" class="tinybutton">↻ Yenile</button></div>
+   <div class="topright"><span class="chip" id="conn"><i class="dot"></i><span>Rapor bekleniyor</span></span><span class="chip"><i class="dot" style="background:#eab36f"></i>GERÇEK EMİR KAPALI</span><button id="reload" class="tinybutton">↻ Yenile</button><button id="ai96-logout" class="tinybutton" type="button">Çıkış Yap</button></div>
  </header>
  <section class="hero"><div><div class="eyebrow">8 KATMAN • 96 DENETİM GÖREVİ</div><h1>AI Trading Command Center</h1><p class="sub">Altın / gümüş / USD-TRY için görsel izleme paneli. Rapora bağlantı kurulana kadar gerçek fiyat veya işlem göstermez. 96 ayrı yapay zekâ modeli değil, 96 kontrol görevidir. Gerçek emir vermez.</p></div><div class="runinfo"><small>SON RAPOR (TÜRKİYE)</small><strong id="stamp">Henüz okunmadı</strong><small id="syncNote">Otomatik kontrol: 90 saniye</small></div></section>
  <div class="notice" id="notice" role="status"></div>
@@ -59,7 +108,7 @@
   <div class="panel"><div class="panelhead"><strong>İŞLEM GEÇMİŞİ / SON OLAYLAR</strong><small>Bu raporun olayları</small></div><div class="tablewrap"><table><thead><tr><th>Varlık</th><th>İşlem</th><th>Yön</th><th>Fiyat</th><th>Sonuç</th></tr></thead><tbody id="events"><tr><td colspan="5" class="empty">Rapor bekleniyor.</td></tr></tbody></table></div></div>
   <div class="panel"><div class="panelhead"><strong>VERİ VE HATA GÜNLÜĞÜ</strong><small id="errorCount">—</small></div><div id="errors" class="empty" style="text-align:left">Rapor bekleniyor.</div></div>
  </section>
- <footer class="footer"><div>Bu sayfa herkese açıktır. Henüz özel yatırım deposundan veri aktarılmamıştır. Yalnızca yayımlanmasına izin verilen, kimlik ve hesap bilgileri içermeyen <code>state/report_metals_fx.json</code> dosyası daha sonra eklenirse buradaki göstergeler dolar/altın/gümüş için yenilenir. 90 saniyelik kontrol anlık borsa yayını değildir. Gerçek alım-satım yok.</div><a class="linkmini" href="https://github.com/burki172/AI-LIVE-PANEL" target="_blank" rel="noopener noreferrer">Açık panel deposu ↗</a></footer>
+ <footer class="footer"><div>Bu sitenin HTML kodu herkese açıktır; özel finansal raporlar bu sitede veya public JSON dosyalarında tutulmaz. Yetkili kullanıcı girişleri Supabase tarafından kontrol edilir. Yalnızca yayımlanmasına izin verilen, kimlik ve hesap bilgileri içermeyen <code>state/report_metals_fx.json</code> dosyası daha sonra eklenirse buradaki göstergeler dolar/altın/gümüş için yenilenir. 90 saniyelik kontrol anlık borsa yayını değildir. Gerçek alım-satım yok.</div><a class="linkmini" href="https://github.com/burki172/AI-LIVE-PANEL" target="_blank" rel="noopener noreferrer">Açık panel deposu ↗</a></footer>
 </div>
 <script>
 'use strict';
@@ -68,7 +117,7 @@
  const STAGES=['Piyasa Verisi','Araştırma','Strateji','Backtest','Doğrulama','Risk','Sanal Emir','İzleme'];
  const COLORS=['#60c4e6','#ad9bf4','#f5c05e','#59c8c7','#58dea4','#ed7899','#e6a56b','#d58dee'];
  const SYMBOLS=[{symbol:'XAU_GR_TRY',short:'ALTIN',icon:'Au'},{symbol:'XAG_GR_TRY',short:'GÜMÜŞ',icon:'Ag'},{symbol:'USDTRY',short:'DOLAR',icon:'$'}];
- let report=null,activeSym='XAU_GR_TRY',activeStage=0,lastSignature='';
+ let privateReport=null; let report=null,activeSym='XAU_GR_TRY',activeStage=0,lastSignature='';
  const $=id=>document.getElementById(id);
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const num=(v,max=2)=>Number.isFinite(Number(v))?new Intl.NumberFormat('tr-TR',{minimumFractionDigits:0,maximumFractionDigits:max}).format(Number(v)):'—';
@@ -98,26 +147,150 @@
  }
  function renderDetails(){let s=sym(),groups=Object.entries(s?.agents||{}),roles=groups[activeStage]?.[1]||[];$('assetChooser').innerHTML=SYMBOLS.map(x=>`<button class="asset ${activeSym===x.symbol?'active':''}" data-asset="${x.symbol}" aria-pressed="${activeSym===x.symbol}"><strong>${x.short}</strong><small>${x.symbol}</small></button>`).join('');$('assetChooser').querySelectorAll('button').forEach(b=>b.onclick=()=>{activeSym=b.dataset.asset;renderAll()});$('selectedSymbol').textContent=s?.symbol||'—';$('focusTitle').textContent=s?.name||'Henüz veri yok';$('focusReason').textContent=s?.reason||'Veri bekleniyor';$('focusSignal').textContent=s?.signal||'—';$('focusSignal').className='signal '+signClass(s?.signal);$('focusDecision').textContent=s?.decision||'—';$('focusPrice').textContent=(s?.price>0?fmtTL(s.price,4):'Yok')+(['DATA_REJECT','BLOCK'].includes(s?.signal)?' (güncel değil)':'');$('focusSource').textContent=s?.data_source||report?.source||'—';$('roleTitle').textContent=`${String(activeStage+1).padStart(2,'0')} ${STAGES[activeStage]}`;$('roleCount').textContent=roles.length?`${roleCount(roles)} / 12 OK`:'—';$('roles').innerHTML=roles.length?roles.map(x=>`<div class="role" title="${esc(x.detail||x.name)}"><span style="color:${COLORS[activeStage]}">${esc(x.id)}</span><span class="roletext">${esc(x.name)}</span><span class="statuspill ${calcTone(x.status)}">${esc(x.status)}</span></div>`).join(''):'<div class="empty">Görev raporu yok.</div>';
  renderStages();renderMap();renderBacktests();$('mapSubtitle').textContent=s?`${s.name.toUpperCase()} • ${allRoles(s).length} GÖREV`:'RAPOR BEKLENİYOR';}
- function renderStats(){if(report?.public_view){for(const id of ['equity','cash','pnl','positions','trades','drawdown'])$(id).textContent='GİZLİ';return;} // AI96_PUBLIC_REDACTION_V1
-let p=report?.portfolio||{},e=Number(p.equity),start=Number(p.start_equity),delta=e-start;$('equity').textContent=fmtTL(p.equity);$('cash').textContent=fmtTL(p.cash);$('pnl').textContent=Number.isFinite(delta)?`${delta>0?'+':''}${fmtTL(delta)} (${start>0?num(delta/start*100):'—'}%)`:'—';$('pnl').className='value '+(delta>0?'positive':delta<0?'negative':'');$('positions').textContent=p.positions&&typeof p.positions==='object'?String(Object.keys(p.positions).length):'—';$('trades').textContent=Number.isFinite(Number(p.trades))?num(p.trades,0):'—';$('drawdown').textContent=Number.isFinite(Number(p.drawdown_pct))?num(p.drawdown_pct)+'%':'—';}
+ function renderStats(){if(report?.public_view){for(const id of ['equity','cash','pnl','positions','trades','drawdown'])$(id).textContent='GİZLİ';return;} /* AI96_PUBLIC_REDACTION_V1 */let p=report?.portfolio||{},e=Number(p.equity),start=Number(p.start_equity),delta=e-start;$('equity').textContent=fmtTL(p.equity);$('cash').textContent=fmtTL(p.cash);$('pnl').textContent=Number.isFinite(delta)?`${delta>0?'+':''}${fmtTL(delta)} (${start>0?num(delta/start*100):'—'}%)`:'—';$('pnl').className='value '+(delta>0?'positive':delta<0?'negative':'');$('positions').textContent=p.positions&&typeof p.positions==='object'?String(Object.keys(p.positions).length):'—';$('trades').textContent=Number.isFinite(Number(p.trades))?num(p.trades,0):'—';$('drawdown').textContent=Number.isFinite(Number(p.drawdown_pct))?num(p.drawdown_pct)+'%':'—';}
  function historyRead(){try{return JSON.parse(localStorage.getItem('ai96_obs_history')||'{}')}catch{return {}}}
  function historyWrite(r){let h=historyRead();for(const s of r.symbols){if(!(s?.price>0)||['DATA_REJECT','BLOCK'].includes(s.signal))continue;let a=Array.isArray(h[s.symbol])?h[s.symbol]:[];if(!a.find(x=>x.t===r.generated_utc))a.push({t:r.generated_utc,p:s.price});h[s.symbol]=a.slice(-60)}try{localStorage.setItem('ai96_obs_history',JSON.stringify(h))}catch{}}
  function spark(sym){let arr=historyRead()[sym]||[];if(arr.length<2)return '<div class="history-empty">Grafik için en az 2 geçerli rapor gerekli.</div>';let vs=arr.map(x=>x.p),lo=Math.min(...vs),hi=Math.max(...vs),range=(hi-lo)||1,pts=vs.map((v,i)=>[8+i/(vs.length-1)*304,43-(v-lo)/range*35]);return `<svg class="history" viewBox="0 0 320 49" aria-label="Bu cihazda tutulan son ${vs.length} rapor" role="img"><path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="none" stroke="#66c8e9" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="3.2" fill="#8fe6ff"/></svg>`}
  function renderMarkets(){let ss=report?.symbols||[];$('marketCards').innerHTML=SYMBOLS.map(meta=>{let s=ss.find(x=>x.symbol===meta.symbol),sig=s?.signal||'—',reject=['DATA_REJECT','BLOCK'].includes(sig);return `<article class="market-card"><div class="market-top"><div><div class="market-title">${meta.short}</div><div class="market-symbol">${meta.symbol}</div></div><span class="signal ${signClass(sig)}">${esc(sig)}</span></div><div class="market-price">${s?.price>0?fmtTL(s.price,4):'Fiyat yok'}</div><div class="market-source">${reject?'⚠ Veri reddedildi / fiyat güncel olmayabilir':'V4 referans fiyatı • gecikmeli'}</div>${spark(meta.symbol)}<div class="cardreason">${esc(s?.reason||'Rapor bekleniyor')}</div></article>`}).join('')}
- function renderPositions(){if(report?.public_view){$('posCount').textContent='GİZLİ';$('positionRows').innerHTML='<tr><td colspan="5" class="empty">Özel portföy bilgisi yayımlanmıyor.</td></tr>';return;}
-let p=report?.portfolio?.positions||{},entries=Object.entries(p);$('posCount').textContent=entries.length+' açık';$('positionRows').innerHTML=entries.length?entries.map(([key,z])=>`<tr><td>${esc(key)}</td><td><span class="signal ${signClass(z.side)}">${esc(z.side)}</span></td><td>${fmtTL(z.entry,4)}</td><td>${num(z.qty,6)}</td><td>${fmtTL(z.collateral)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Henüz açık sanal pozisyon yok.</td></tr>'}
- function renderBacktests(){if(report?.public_view){$('btAsset').textContent='GİZLİ';$('btRows').innerHTML='<tr><td colspan="4" class="empty">Strateji sonuçları özel depoda tutuluyor.</td></tr>';return;}
-let s=sym(),b=s?.backtests||[];$('btAsset').textContent=s?.name||'—';$('btRows').innerHTML=b.length?b.map(x=>{let ok=x.dev_ok&&x.holdout_ok;return `<tr><td>${esc(x.name)}</td><td>${num(x.train?.net_pct)}%</td><td>${num(x.holdout?.net_pct)}%</td><td class="${ok?'positive':'negative'}">${ok?'GEÇTİ':'RED'}</td></tr>`}).join(''):'<tr><td colspan="4" class="empty">Bu raporda geçerli geçmiş test yok.</td></tr>'}
- function renderEvents(){if(report?.public_view){$('events').innerHTML='<tr><td colspan="5" class="empty">İşlem geçmişi yayımlanmıyor.</td></tr>';return;}
-let arr=report?.events||[];$('events').innerHTML=arr.length?arr.slice(-15).reverse().map(x=>`<tr><td>${esc(x.symbol)}</td><td>${esc(x.action)}</td><td>${esc(x.side)}</td><td>${fmtTL(x.price,4)}</td><td>${Number.isFinite(Number(x.pnl))?fmtTL(x.pnl):'—'}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Son raporda işlem olayı kaydedilmemiş.</td></tr>'}
- function renderErrors(){if(report?.public_view){$('errorCount').textContent='GİZLİ';$('errors').textContent='Ayrıntılı hata kayıtları özel depoda tutuluyor.';return;}
-let a=report?.errors||[];$('errorCount').textContent=a.length+' hata';$('errors').className='';$('errors').style.cssText='padding:15px;font-size:12px;color:#9cafc8;line-height:1.8';$('errors').innerHTML=a.length?a.map(e=>`<div style="color:#ffabbb;margin-bottom:7px">⚠ ${esc(e)}</div>`).join(''):'<span style="color:#83ddbb">✓ Son raporda sistem hatası kaydedilmedi.</span>'}
+ function renderPositions(){if(report?.public_view){$('posCount').textContent='GİZLİ';$('positionRows').innerHTML='<tr><td colspan="5" class="empty">Özel pozisyon bilgileri yalnızca güvenli veritabanından okunabilir.</td></tr>';return;}let p=report?.portfolio?.positions||{},entries=Object.entries(p);$('posCount').textContent=entries.length+' açık';$('positionRows').innerHTML=entries.length?entries.map(([key,z])=>`<tr><td>${esc(key)}</td><td><span class="signal ${signClass(z.side)}">${esc(z.side)}</span></td><td>${fmtTL(z.entry,4)}</td><td>${num(z.qty,6)}</td><td>${fmtTL(z.collateral)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Henüz açık sanal pozisyon yok.</td></tr>'}
+ function renderBacktests(){if(report?.public_view){$('btAsset').textContent='GİZLİ';$('btRows').innerHTML='<tr><td colspan="4" class="empty">Özel geçmiş test sonuçları yüklenmedi.</td></tr>';return;}let s=sym(),b=s?.backtests||[];$('btAsset').textContent=s?.name||'—';$('btRows').innerHTML=b.length?b.map(x=>{let ok=x.dev_ok&&x.holdout_ok;return `<tr><td>${esc(x.name)}</td><td>${num(x.train?.net_pct)}%</td><td>${num(x.holdout?.net_pct)}%</td><td class="${ok?'positive':'negative'}">${ok?'GEÇTİ':'RED'}</td></tr>`}).join(''):'<tr><td colspan="4" class="empty">Bu raporda geçerli geçmiş test yok.</td></tr>'}
+ function renderEvents(){if(report?.public_view){$('events').innerHTML='<tr><td colspan="5" class="empty">Özel işlem geçmişi yüklenmedi.</td></tr>';return;}let arr=report?.events||[];$('events').innerHTML=arr.length?arr.slice(-15).reverse().map(x=>`<tr><td>${esc(x.symbol)}</td><td>${esc(x.action)}</td><td>${esc(x.side)}</td><td>${fmtTL(x.price,4)}</td><td>${Number.isFinite(Number(x.pnl))?fmtTL(x.pnl):'—'}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Son raporda işlem olayı kaydedilmemiş.</td></tr>'}
+ function renderErrors(){if(report?.public_view){$('errorCount').textContent='GİZLİ';$('errors').textContent='Özel hata kayıtları güvenli kaynaktan okunur.';return;}let a=report?.errors||[];$('errorCount').textContent=a.length+' hata';$('errors').className='';$('errors').style.cssText='padding:15px;font-size:12px;color:#9cafc8;line-height:1.8';$('errors').innerHTML=a.length?a.map(e=>`<div style="color:#ffabbb;margin-bottom:7px">⚠ ${esc(e)}</div>`).join(''):'<span style="color:#83ddbb">✓ Son raporda sistem hatası kaydedilmedi.</span>'}
  function renderAll(){renderStats();renderDetails();renderMarkets();renderPositions();renderEvents();renderErrors()}
  function updateFreshness(){if(!report)return;let diff=Date.now()-new Date(report.generated_utc).getTime();if(!Number.isFinite(diff)){connection('error','Zaman bilgisi yok');return;}if(diff<0){connection('warn','Saat uyuşmazlığı');return;}if(diff>75*60000){connection('warn','Rapor eski ('+Math.round(diff/60000)+' dk)');setNotice('Rapor '+Math.round(diff/60000)+' dakikalık. Gösterilen bilgiler anlık piyasa fiyatı değildir.','')}else if(report.symbols.some(s=>s.signal==='DATA_REJECT'||s.signal==='BLOCK')){connection('warn','Veri kısıtı / izleme');setNotice('Motor çalışmış, ancak en az bir piyasa verisi reddedilmiş. İşlem yoksa bu risk filtresinden kaynaklanabilir.','')}else{connection('good','Rapor güncel');setNotice('En son rapor alındı. Bu bir sanal işlemler ekranıdır; saniyelik fiyat akışı değildir.','ok')}}
- async function load(){let reload=$('reload');reload.disabled=true;reload.textContent='↻ Okunuyor';try{let url=new URL(REPORT_PATH,document.baseURI);url.searchParams.set('_',Date.now());let resp=await fetch(url.toString(),{cache:'no-store'});if(!resp.ok)throw new Error(`HTTP ${resp.status}: rapor bulunamadı`);let r=validReport(await resp.json());if(r.generated_utc!==lastSignature){report=r;lastSignature=r.generated_utc;historyWrite(r);renderAll()}$('stamp').textContent=fmtDate(r.generated_utc);$('syncNote').textContent='Otomatik kontrol: 90 saniye';updateFreshness()}catch(e){connection('error','Veri bağlantısı kurulamadı');setNotice('Rapor okunamadı: '+e.message+'. Açık panel deposuna henüz özel motordan onaylı veri aktarılmadı. Güncel fiyat ve işlem sonuçları bağlı değil; örnek rakam gösterilmiyor.');if(!report){$('stamp').textContent='Kaynak bağlı değil'}}finally{reload.disabled=false;reload.textContent='↻ Yenile'}}
+ async function load(){let reload=$('reload');reload.disabled=true;reload.textContent='↻ Okunuyor';try{let url=new URL(REPORT_PATH,document.baseURI);url.searchParams.set('_',Date.now());let resp=await fetch(url.toString(),{cache:'no-store'});if(!resp.ok)throw new Error(`HTTP ${resp.status}: rapor bulunamadı`);let r=validReport(await resp.json());if(!privateReport && r.generated_utc!==lastSignature){report=r;lastSignature=r.generated_utc;historyWrite(r);renderAll()}$('stamp').textContent=fmtDate(r.generated_utc);$('syncNote').textContent='Otomatik kontrol: 90 saniye';updateFreshness()}catch(e){connection('error','Veri bağlantısı kurulamadı');setNotice('Rapor okunamadı: '+e.message+'. Açık panel deposuna henüz özel motordan onaylı veri aktarılmadı. Güncel fiyat ve işlem sonuçları bağlı değil; örnek rakam gösterilmiyor.');if(!report){$('stamp').textContent='Kaynak bağlı değil'}}finally{reload.disabled=false;reload.textContent='↻ Yenile'}}
+ window.addEventListener('ai96-clear-sensitive-view',()=>{
+  for(const id of ['equity','cash','pnl','positions','trades','drawdown']) $(id).textContent='GİZLİ';
+  $('positionRows').innerHTML='<tr><td colspan="5" class="empty">Giriş gerekli.</td></tr>';
+  $('events').innerHTML='<tr><td colspan="5" class="empty">Giriş gerekli.</td></tr>';
+ });
+ window.addEventListener('ai96-private-report',e=>{let r=e.detail;if(!r){privateReport=null;report=null;lastSignature='';return;}try{privateReport=validReport(r);if(privateReport.public_view)throw new Error('Özel veri yok');report=privateReport;lastSignature=privateReport.generated_utc;historyWrite(privateReport);renderAll();$('stamp').textContent=fmtDate(privateReport.generated_utc);updateFreshness();}catch(err){privateReport=null;connection('error','Özel rapor geçersiz');setNotice('Özel rapor doğrulanamadı: '+err.message)}});
  $('reload').addEventListener('click',load);
  // Show structure even without any data, never seed arbitrary portfolio values.
  renderDetails();renderMarkets();load();setInterval(load,90000);setInterval(updateFreshness,30000);
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer>
+'use strict';
+(()=>{
+ const $=id=>document.getElementById(id);
+ const CONFIG_NAME='ai96_public_supabase_config_v1';
+ let client=null, currentId=null, refreshing=false, accountSetup=false;
+ const query=new URLSearchParams(location.search);
+ const fragment=new URLSearchParams(location.hash.slice(1));
+ // Supabase invite/recovery email callbacks can provide a hash session or a PKCE code.
+ const initialInvite=['invite','recovery'].includes(fragment.get('type')||query.get('type')||'') ||
+    (fragment.has('access_token') && fragment.has('refresh_token'));
+ let needsNewPassword=initialInvite;
+ function msg(s){$('ai96-auth-message').textContent=s;}
+ function readConfig(){try{return JSON.parse(localStorage.getItem(CONFIG_NAME)||'null')}catch{return null}}
+ function goodConfig(c){return !!(c&&/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(c.url)&&/^[A-Za-z0-9_.-]{15,}$/.test(c.key));}
+ function openConfig(){$('ai96-auth-settings').open=true;}
+ function showPassword(){
+  accountSetup=true;document.body.classList.add('ai96-locked');
+  $('ai96-login-form').hidden=true;$('ai96-password-form').hidden=false;
+  $('ai96-auth-settings').open=false;
+  msg('Davet doğrulandı. Yeni şifreni oluştur.');
+ }
+ function showLogin(){
+  accountSetup=false;$('ai96-password-form').hidden=true;$('ai96-login-form').hidden=false;
+ }
+ function resetGate(){currentId=null;document.body.classList.add('ai96-locked');window.dispatchEvent(new CustomEvent('ai96-private-report',{detail:null}));try{window.dispatchEvent(new Event('ai96-clear-sensitive-view'))}catch{}}
+ async function setup(){
+  const c=readConfig();if(!goodConfig(c)){openConfig();msg('İlk kurulum: Supabase Project URL ve publishable key gerekli.');return false;}
+  if(!window.supabase?.createClient){msg('Giriş kütüphanesi yüklenemedi. İnternet bağlantını kontrol et.');return false;}
+  try{
+   client=window.supabase.createClient(c.url,c.key,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+   client.auth.onAuthStateChange?.((event)=>{
+    if(event==='PASSWORD_RECOVERY'){
+     needsNewPassword=true;showPassword();
+    }
+    if(event==='SIGNED_OUT' && currentId)resetGate();
+   });
+  }
+  catch(e){msg('Supabase bağlantı bilgileri hatalı.');openConfig();return false;}
+  try{
+   // Allow supabase-js to exchange the OAuth/PKCE callback and restore an implicit-flow session.
+   const {data,error}=await client.auth.getUser();
+   if(error||!data?.user){msg(needsNewPassword?'Davet doğrulanamadı veya süresi dolmuş. Yeni davet bağlantısı gerekli.':'Giriş yaparak özel raporlarına erişebilirsin.');return true;}
+   if(needsNewPassword){showPassword();return true;}
+   await enter(data.user);
+  }catch(e){msg('Oturum doğrulanamadı. Giriş bağlantısını kontrol et.');}
+  return true;
+ }
+ async function enter(user){
+  if(refreshing)return;refreshing=true;
+  try{
+   const {data,error}=await client.from('ai96_private_reports').select('report').eq('id',1).single();
+   if(error||!data){resetGate();msg('Oturum açıldı; özel rapor veritabanı veya erişim yetkisi henüz bağlanmadı. Kullanıcıyı silme.');return;}
+   currentId=user.id;
+   document.body.classList.remove('ai96-locked');
+   if(data.report){window.dispatchEvent(new CustomEvent('ai96-private-report',{detail:data.report}));msg('Özel rapor yüklendi.');}
+   else{msg('Giriş başarılı. İlk özel rapor bekleniyor.');}
+  }catch(e){resetGate();msg('Özel rapora erişilemiyor.');}
+  finally{refreshing=false;}
+ }
+ $('ai96-password-form').addEventListener('submit',async e=>{
+  e.preventDefault();if(!client||!accountSetup){msg('Davet bağlantısı doğrulanmadı.');return;}
+  const p=$('ai96-newpass').value, p2=$('ai96-newpass2').value;
+  if(p.length<12||p!==p2){msg('Şifren en az 12 karakter olmalı ve iki giriş aynı olmalı.');return;}
+  const btn=$('ai96-set-password');btn.disabled=true;msg('Şifre kaydediliyor...');
+  try{
+   const {data,error}=await client.auth.updateUser({password:p});
+   if(error)throw error;
+   needsNewPassword=false;
+   // Strip any invite token or callback params from browser history after creating the password.
+   try{history.replaceState(null,'',location.pathname);}catch{}
+   $('ai96-newpass').value='';$('ai96-newpass2').value='';showLogin();
+   if(data?.user)await enter(data.user);
+   if(document.body.classList.contains('ai96-locked'))msg('Şifren oluşturuldu. Artık giriş yapabilirsin; özel rapor erişimi henüz kuruluyor.');
+  }catch(e){msg('Şifre kaydedilemedi. Davet bağlantısı süresi dolmuş olabilir.');}
+  finally{btn.disabled=false;}
+ });
+ $('ai96-forgot').addEventListener('click',async()=>{
+  if(!client){msg('Önce Supabase bağlantı bilgilerini kaydet.');openConfig();return;}
+  const email=$('ai96-email').value.trim();
+  if(!email || !$('ai96-email').checkValidity()){
+   msg('Önce e-posta adresini yaz.');$('ai96-email').focus();return;
+  }
+  const btn=$('ai96-forgot');btn.disabled=true;
+  msg('Şifre oluşturma bağlantısı isteniyor...');
+  try{
+   const redirectTo=location.origin+location.pathname;
+   const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo});
+   if(error){msg('E-posta isteği gönderilemedi. Supabase e-posta gönderim ayarlarını kontrol et.');return;}
+   msg('Bu adres için bir hesap varsa şifre bağlantısı gönderilir. Gmail ve Spam klasörüne bak.');
+  }catch(e){msg('Bağlantı isteği başarısız. Birazdan yeniden dene.');}
+  finally{btn.disabled=false;}
+ });
+ $('ai96-login-form').addEventListener('submit',async e=>{
+  e.preventDefault();if(!client){msg('Önce Supabase bağlantı bilgilerini kaydet.');openConfig();return;}
+  const btn=$('ai96-signin');btn.disabled=true;msg('Oturum doğrulanıyor...');
+  try{const {data,error}=await client.auth.signInWithPassword({email:$('ai96-email').value.trim(),password:$('ai96-password').value});
+   if(error||!data?.user){msg('E-posta veya şifre geçersiz.');return;}
+   $('ai96-password').value='';await enter(data.user);
+  }catch(err){msg('Giriş veya yetki denetimi yapılamadı.');}finally{btn.disabled=false;}
+ });
+ $('ai96-save-config').addEventListener('click',async()=>{
+  let url=$('ai96-url').value.trim().replace(/\/$/,'');let key=$('ai96-public-key').value.trim();
+  let c={url,key};if(!goodConfig(c)){msg('Geçerli Supabase Project URL ve publishable/anon key gir.');return;}
+  try{localStorage.setItem(CONFIG_NAME,JSON.stringify(c));}catch(e){msg('Tarayıcı yapılandırmayı saklayamadı.');return;}
+  client=null;msg('Bağlantı bilgileri kaydedildi.');await setup();
+ });
+ $('ai96-logout').addEventListener('click',async()=>{
+  resetGate();showLogin();$('ai96-password').value='';try{await client?.auth.signOut();}catch{}msg('Güvenli çıkış yapıldı.');
+ });
+ const c=readConfig();if(c){$('ai96-url').value=c.url||'';$('ai96-public-key').value=c.key||'';}
+ setInterval(async()=>{
+  if(!currentId||!client||refreshing)return;
+  try{const {data,error}=await client.from('ai96_private_reports').select('report').eq('id',1).single();
+   if(!error&&data?.report)window.dispatchEvent(new CustomEvent('ai96-private-report',{detail:data.report}));
+   else if(error?.code==='42501'){resetGate();msg('Özel veri okuma yetkisi yok.');}
+  }catch{}
+ },90000);
+ setup();
 })();
 </script>
 </body></html>
