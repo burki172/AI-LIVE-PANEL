@@ -2,7 +2,7 @@
   "asset_set": "METALS_FX_V1",
   "mode": "PAPER_ONLY",
   "public_view": true,
-  "generated_utc": "2026-12-14T00:39:18.431110+00:00",
+  "generated_utc": "2026-12-14T02:57:29.975766+00:00",
   "source": "AI96 V4 / gecikmeli piyasa referansı (işlem fiyatı değil)",
   "agent_roles": 96,
   "live_orders_enabled": false,
@@ -68,7 +68,7 @@
           {
             "id": "08",
             "name": "Guncellik",
-            "status": "BLOCK",
+            "status": "OK",
             "detail": ""
           },
           {
@@ -670,7 +670,7 @@
           {
             "id": "08",
             "name": "Guncellik",
-            "status": "BLOCK",
+            "status": "OK",
             "detail": ""
           },
           {
@@ -1222,9 +1222,9 @@
     {
       "symbol": "USDTRY",
       "name": "Dolar (USD/TRY)",
-      "price": null,
-      "signal": "DATA_REJECT",
-      "reason": "Güncellik/veri kontrolü başarısız",
+      "price": 51.2207,
+      "signal": "WAIT",
+      "reason": "Gecikmeli referans piyasa verisi; gerçek emir değil",
       "agents": {
         "01 Piyasa Verisi": [
           {
@@ -1272,7 +1272,7 @@
           {
             "id": "08",
             "name": "Guncellik",
-            "status": "BLOCK",
+            "status": "OK",
             "detail": ""
           },
           {
@@ -1304,73 +1304,73 @@
           {
             "id": "13",
             "name": "EMA20",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "14",
             "name": "EMA50",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "15",
             "name": "RSI14",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "16",
             "name": "ATR14",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "17",
             "name": "Momentum10",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "18",
             "name": "Volatilite20",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "19",
             "name": "Hacim orani",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "20",
             "name": "Destek20",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "21",
             "name": "Direnc20",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "22",
             "name": "Bollinger genisligi",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "23",
             "name": "15dk trend",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "24",
             "name": "5dk trend",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           }
         ],
@@ -1378,73 +1378,73 @@
           {
             "id": "25",
             "name": "EMA trend",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "26",
             "name": "EMA gecisi",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "27",
             "name": "Momentum",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "28",
             "name": "RSI momentum",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "29",
             "name": "RSI donus",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "30",
             "name": "Yukari kirilim",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "31",
             "name": "Asagi kirilim",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "32",
             "name": "Bollinger donus",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "33",
             "name": "MACD",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "34",
             "name": "EMA+RSI",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "35",
             "name": "Trend yeniden test",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "36",
             "name": "Kanal trend",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           }
         ],
@@ -1452,73 +1452,73 @@
           {
             "id": "37",
             "name": "EMA trend testi",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           },
           {
             "id": "38",
             "name": "EMA gecisi testi",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           },
           {
             "id": "39",
             "name": "Momentum testi",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           },
           {
             "id": "40",
             "name": "RSI momentum testi",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           },
           {
             "id": "41",
             "name": "RSI donus testi",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           },
           {
             "id": "42",
             "name": "Yukari kirilim testi",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           },
           {
             "id": "43",
             "name": "Asagi kirilim testi",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           },
           {
             "id": "44",
             "name": "Bollinger donus testi",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           },
           {
             "id": "45",
             "name": "MACD testi",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           },
           {
             "id": "46",
             "name": "EMA+RSI testi",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           },
           {
             "id": "47",
             "name": "Trend test",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           },
           {
             "id": "48",
             "name": "Kanal testi",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           }
         ],
@@ -1526,73 +1526,73 @@
           {
             "id": "49",
             "name": "Veri kapisi",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "50",
             "name": "Sinyal var",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           },
           {
             "id": "51",
             "name": "Gelisim testi",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           },
           {
             "id": "52",
             "name": "Ayrilmis test",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           },
           {
             "id": "53",
             "name": "Test islemi",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           },
           {
             "id": "54",
             "name": "Guncel sinyal",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "55",
             "name": "5dk teyit",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           },
           {
             "id": "56",
             "name": "15dk teyit",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           },
           {
             "id": "57",
             "name": "Volatilite bilgisi",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "58",
             "name": "Spread bilgisi",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "59",
             "name": "Tekrar engeli",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "60",
             "name": "Kanita dayali karar",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           }
         ],
@@ -1600,73 +1600,73 @@
           {
             "id": "61",
             "name": "Acil durdurma",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "62",
             "name": "Yalnizca sanal",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "63",
             "name": "Kaldirac yok",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "64",
             "name": "Varlik limiti",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "65",
             "name": "Toplam limit",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "66",
             "name": "Pozisyon sayisi",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "67",
             "name": "Zirveden dusus",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "68",
             "name": "Gunluk kayip",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "69",
             "name": "Spread limiti",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "70",
             "name": "Volatilite limiti",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "71",
             "name": "Tek yon pozisyon",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "72",
             "name": "Asgari islem",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           }
         ],
@@ -1674,73 +1674,73 @@
           {
             "id": "73",
             "name": "Karar al",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "74",
             "name": "Mum tekilligi",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "75",
             "name": "Fiyat",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "76",
             "name": "Kayma",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "77",
             "name": "Komisyon",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "78",
             "name": "Sanal yon",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "79",
             "name": "Stop kontrolu",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "80",
             "name": "Hedef kontrolu",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "81",
             "name": "Miktar hesapla",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "82",
             "name": "Sanal muhasebe",
-            "status": "SKIP",
+            "status": "BLOCK",
             "detail": ""
           },
           {
             "id": "83",
             "name": "Portfoy degeri",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "84",
             "name": "Islem gunlugu",
-            "status": "SKIP",
+            "status": "OK",
             "detail": ""
           }
         ],
@@ -1760,13 +1760,13 @@
           {
             "id": "87",
             "name": "Veri durumu",
-            "status": "BLOCK",
+            "status": "OK",
             "detail": ""
           },
           {
             "id": "88",
             "name": "Motor durumu",
-            "status": "BLOCK",
+            "status": "OK",
             "detail": ""
           },
           {
