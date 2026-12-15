@@ -2,7 +2,7 @@
   "asset_set": "METALS_FX_V1",
   "mode": "PAPER_ONLY",
   "public_view": true,
-  "generated_utc": "2026-12-15T07:58:22.639699+00:00",
+  "generated_utc": "2026-12-15T10:04:36.096617+00:00",
   "source": "AI96 V4 / gecikmeli piyasa referansı (işlem fiyatı değil)",
   "agent_roles": 96,
   "live_orders_enabled": false,
@@ -1222,7 +1222,7 @@
     {
       "symbol": "USDTRY",
       "name": "Dolar (USD/TRY)",
-      "price": 51.2526,
+      "price": 51.175,
       "signal": "WAIT",
       "reason": "Gecikmeli referans piyasa verisi; gerçek emir değil",
       "agents": {
