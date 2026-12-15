@@ -2,7 +2,7 @@
   "asset_set": "METALS_FX_V1",
   "mode": "PAPER_ONLY",
   "public_view": true,
-  "generated_utc": "2026-12-14T23:49:27.539800+00:00",
+  "generated_utc": "2026-12-15T01:43:01.728910+00:00",
   "source": "AI96 V4 / gecikmeli piyasa referansı (işlem fiyatı değil)",
   "agent_roles": 96,
   "live_orders_enabled": false,
@@ -1222,7 +1222,7 @@
     {
       "symbol": "USDTRY",
       "name": "Dolar (USD/TRY)",
-      "price": 51.1967,
+      "price": 51.2463,
       "signal": "WAIT",
       "reason": "Gecikmeli referans piyasa verisi; gerçek emir değil",
       "agents": {
@@ -1586,7 +1586,7 @@
           {
             "id": "59",
             "name": "Tekrar engeli",
-            "status": "BLOCK",
+            "status": "OK",
             "detail": ""
           },
           {
@@ -1680,7 +1680,7 @@
           {
             "id": "74",
             "name": "Mum tekilligi",
-            "status": "BLOCK",
+            "status": "OK",
             "detail": ""
           },
           {
