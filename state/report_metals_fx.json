@@ -2,7 +2,7 @@
   "asset_set": "METALS_FX_V1",
   "mode": "PAPER_ONLY",
   "public_view": true,
-  "generated_utc": "2026-12-16T21:43:11.509891+00:00",
+  "generated_utc": "2026-12-16T22:39:51.658265+00:00",
   "source": "AI96 V4 / gecikmeli piyasa referansı (işlem fiyatı değil)",
   "agent_roles": 96,
   "live_orders_enabled": false,
@@ -68,7 +68,7 @@
           {
             "id": "08",
             "name": "Guncellik",
-            "status": "OK",
+            "status": "BLOCK",
             "detail": ""
           },
           {
@@ -670,7 +670,7 @@
           {
             "id": "08",
             "name": "Guncellik",
-            "status": "OK",
+            "status": "BLOCK",
             "detail": ""
           },
           {
@@ -1222,7 +1222,7 @@
     {
       "symbol": "USDTRY",
       "name": "Dolar (USD/TRY)",
-      "price": 51.2733,
+      "price": 51.2789,
       "signal": "WAIT",
       "reason": "Gecikmeli referans piyasa verisi; gerçek emir değil",
       "agents": {
