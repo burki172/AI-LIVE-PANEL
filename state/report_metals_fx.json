@@ -2,7 +2,7 @@
   "asset_set": "METALS_FX_V1",
   "mode": "PAPER_ONLY",
   "public_view": true,
-  "generated_utc": "2026-12-18T22:38:39.354757+00:00",
+  "generated_utc": "2026-12-18T23:33:39.458910+00:00",
   "source": "AI96 V4 / gecikmeli piyasa referansı (işlem fiyatı değil)",
   "agent_roles": 96,
   "live_orders_enabled": false,
@@ -1260,7 +1260,7 @@
           {
             "id": "06",
             "name": "Kesintisiz mum",
-            "status": "OK",
+            "status": "BLOCK",
             "detail": ""
           },
           {
@@ -1272,7 +1272,7 @@
           {
             "id": "08",
             "name": "Guncellik",
-            "status": "BLOCK",
+            "status": "OK",
             "detail": ""
           },
           {
