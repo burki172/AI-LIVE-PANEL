@@ -2,7 +2,7 @@
   "asset_set": "METALS_FX_V1",
   "mode": "PAPER_ONLY",
   "public_view": true,
-  "generated_utc": "2026-12-22T02:05:18.483986+00:00",
+  "generated_utc": "2026-12-22T02:57:02.417415+00:00",
   "source": "AI96 V4 / gecikmeli piyasa referansı (işlem fiyatı değil)",
   "agent_roles": 96,
   "live_orders_enabled": false,
@@ -1586,7 +1586,7 @@
           {
             "id": "59",
             "name": "Tekrar engeli",
-            "status": "OK",
+            "status": "BLOCK",
             "detail": ""
           },
           {
@@ -1680,7 +1680,7 @@
           {
             "id": "74",
             "name": "Mum tekilligi",
-            "status": "OK",
+            "status": "BLOCK",
             "detail": ""
           },
           {
